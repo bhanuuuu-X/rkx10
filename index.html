@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gift Box Surprise</title>
+
+    <!-- Import Fun Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+
+    <style>
+        body,
+        html {
+            margin: 0;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+            font-family: 'Bangers', cursive;
+            user-select: none;
+        }
+
+        /* "Tap to Open" text */
+        .tap-text {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 15px;
+            margin-top: -10px;
+            /* Move up slightly */
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+            cursor: default;
+        }
+
+
+        .container {
+            position: relative;
+            width: 220px;
+            height: 280px;
+            cursor: pointer;
+            perspective: 800px;
+        }
+
+        /* Gift box base */
+        .gift-box {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            background: #FF6F91;
+            border-radius: 20px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Center Ribbon bow */
+        .ribbon-bow {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 50px;
+            background: #FFD93D;
+            border-radius: 50% 50% 50% 50%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            z-index: 6;
+        }
+
+        .ribbon-bow::before,
+        .ribbon-bow::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            background: #FFD93D;
+            border-radius: 50%;
+            top: 0;
+        }
+
+        .ribbon-bow::before {
+            left: -40px;
+            transform: rotate(-20deg);
+        }
+
+        .ribbon-bow::after {
+            right: -40px;
+            transform: rotate(20deg);
+        }
+
+        /* Ribbon horizontal */
+        .ribbon-horizontal {
+            position: absolute;
+            top: 100px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: #FFD93D;
+            border-radius: 10px;
+            z-index: 2;
+        }
+
+        /* Ribbon vertical */
+        .ribbon-vertical {
+            position: absolute;
+            top: 0;
+            left: 100px;
+            width: 20px;
+            height: 100%;
+            background: #FFD93D;
+            border-radius: 10px;
+            z-index: 2;
+        }
+
+        /* Gift box top (lid) */
+        .gift-box-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 220px;
+            height: 110px;
+            background: #FF6F91;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            transform-origin: bottom center;
+            transition: transform 2s ease;
+            z-index: 5;
+        }
+
+        .gift-box.open .gift-box-top {
+            transform: rotateX(-120deg) translateY(-20px);
+        }
+
+        /* Big text */
+        .message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5rem;
+            color: #fff;
+            opacity: 0;
+            transition: opacity 1s ease-in;
+            pointer-events: none;
+            white-space: nowrap;
+            user-select: none;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+        }
+
+        .message.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="tap-text">Tap to Open</div>
+    <div class="container" id="giftContainer" aria-label="Gift box, click to open">
+        <div class="gift-box">
+            <div class="ribbon-bow"></div>
+            <div class="ribbon-horizontal"></div>
+            <div class="ribbon-vertical"></div>
+            <div class="gift-box-top"></div>
+        </div>
+    </div>
+
+    <!-- Big centered text -->
+    <div class="message" id="messageText">GADIDHA GUDDU 🤪</div>
+
+    <script>
+        const container = document.getElementById('giftContainer');
+        const message = document.getElementById('messageText');
+        let opened = false;
+
+        container.addEventListener('click', () => {
+            if (opened) return;
+
+            // Open the box
+            container.classList.add('open');
+
+            // Show text a bit sooner (after 1s)
+            setTimeout(() => {
+                message.classList.add('show');
+            }, 1000);
+
+            opened = true;
+        });
+    </script>
+</body>
+
+</html>
